@@ -27,3 +27,9 @@
 
 /publicidade.css
   Cache-Control: public, max-age=300, must-revalidate
+
+/mapa-telas.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/mapa-telas.css
+  Cache-Control: public, max-age=300, must-revalidate

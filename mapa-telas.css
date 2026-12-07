@@ -1,0 +1,107 @@
+/* Mapa interativo das telas digitais */
+.tmap-section{padding:64px 0;background:#0b0b0b;border-block:1px solid #232323;scroll-margin-top:70px}
+.tmap-head h2{margin:16px 0 8px;font:700 clamp(28px,3.6vw,46px)/1.05 "Space Grotesk",sans-serif}
+.tmap-head p{margin:0 0 22px;color:#aaa}
+.tmap-head .screen-maps-button{margin:0 0 22px}
+.tmap-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.tmap-filters button{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid #444;background:transparent;color:#fff;font:800 12px "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.tmap-filters button small{margin-left:6px;opacity:.65}
+.tmap-filters button[aria-pressed="true"]{background:#ff5800;border-color:#ff5800}
+.tmap-layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;height:600px}
+.tmap-list{margin:0;padding:0 6px 0 0;list-style:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ff5a00 transparent}
+.tmap-list li{margin-bottom:10px;border:1px solid #2d2d2d;border-radius:14px;background:#111;transition:border-color .2s,background .2s}
+.tmap-list li[hidden]{display:none}
+.tmap-list li.is-outdoor{border-color:#ffc400;background:linear-gradient(135deg,#2a2105,#111 70%)}
+.tmap-list li.is-outdoor b,.tmap-list li.is-outdoor i{color:#ffc400}
+.tmap-legend{position:absolute;right:12px;bottom:26px;z-index:1000;display:flex;gap:12px;margin:0;padding:8px 12px;border-radius:999px;background:#000c;color:#fff;font:800 10px "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.tmap-legend span:before{content:"";display:inline-block;width:8px;height:12px;margin-right:6px;border-radius:2px;background:#ff5800;vertical-align:-2px}
+.tmap-legend span.is-outdoor:before{width:11px;background:#ffc400}
+.tmap-list li.is-active{border-color:#ff5a00;background:#1b120c}
+.tmap-list li.is-current{border-color:#ff5a00;box-shadow:inset 4px 0 0 #ff5a00}
+.tmap-list a{display:flex;align-items:center;gap:12px;padding:10px;color:#fff}
+.tmap-list img{flex:none;width:56px;height:80px;border-radius:8px;object-fit:cover}
+.tmap-list a>span{display:grid;gap:3px;min-width:0;flex:1}
+.tmap-list b,.tmap-card b{color:#ff5a00;font:800 10px "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.tmap-list strong{font:700 15px/1.2 "Space Grotesk",sans-serif}
+.tmap-list small{color:#999;font-size:12px}
+.tmap-list i{font-style:normal;color:#ff5a00}
+.tmap-stage{position:relative;min-width:0;border:1px solid #2d2d2d;border-radius:18px;overflow:hidden;background:#141414;isolation:isolate}
+.tmap-canvas{position:absolute;inset:0;background:#141414;font-family:"Manrope",sans-serif}
+/* escurece somente o desenho do mapa, mantendo os pontos nas cores da marca */
+.tmap-canvas .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.55)}
+.tmap-canvas.leaflet-container .leaflet-control-attribution{background:rgba(0,0,0,.7);color:#aaa}
+.tmap-canvas.leaflet-container .leaflet-control-attribution a{color:#ddd}
+.tmap-error{padding:40px;text-align:center;color:#bbb}
+/* Marcadores: telas 3D numeradas */
+.tmap-pin{--dx:0px;--face:#ff5800;--side:#9c3200;--top:#ffa26b}
+.t3d{position:relative;width:48px;height:76px;perspective:220px}
+@media(min-width:861px){.t3d{transform:scale(1.25);transform-origin:24px 70px}}
+.t3d-ground{position:absolute;left:50%;top:70px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--face);box-shadow:0 0 0 3px #0008}
+.t3d-ground:after{content:"";position:absolute;inset:-9px;border:2px solid var(--face);border-radius:50%;transform:scaleY(.5);animation:t3d-ring 2.4s ease-out infinite;animation-delay:calc(var(--i) * .3s)}
+.t3d-leader{position:absolute;top:69px;left:calc(24px + var(--lx,0px));width:var(--lw,0px);height:2px;background:var(--face)}
+.t3d-lift{position:absolute;inset:0;transform:translateX(var(--dx));transform-style:preserve-3d;transition:transform .25s}
+.t3d-pole{position:absolute;left:50%;top:56px;width:5px;height:12px;margin-left:-2.5px;background:linear-gradient(90deg,#ddd,#666)}
+.t3d-body{position:absolute;left:9px;top:2px;width:30px;height:56px;transform-style:preserve-3d;transform:rotateY(-24deg);animation:t3d-turn 5s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s)}
+.t3d-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:2px solid #fff;border-radius:4px;background:linear-gradient(160deg,var(--top),var(--face) 45%,var(--side));color:#fff;transform:translateZ(5px);box-shadow:0 0 16px var(--face)}
+.t3d-face:after{content:"";position:absolute;top:-30%;bottom:-30%;left:-80%;width:50%;background:linear-gradient(90deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);animation:t3d-shine 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .4s)}
+.t3d-face small{font:800 6px/1 "Space Grotesk",sans-serif;letter-spacing:.12em}
+.t3d-face b{margin-top:2px;font:700 17px/1 "Space Grotesk",sans-serif;text-shadow:0 1px 4px #0009}
+.t3d-side{position:absolute;top:1px;bottom:1px;right:-5px;width:10px;background:linear-gradient(#555,#141414);transform:rotateY(90deg)}
+.t3d-top{position:absolute;left:1px;right:1px;top:-5px;height:10px;background:#8a8a8a;transform:rotateX(90deg)}
+.tmap-pin:hover .t3d-body,.tmap-pin.is-active .t3d-body,.tmap-pin:focus-visible .t3d-body{animation:none;transform:rotateY(0) scale(1.28) translateY(-6px);transition:transform .25s}
+/* Outdoor: painel grande, dourado, em poste alto e com facho de luz */
+.tmap-pin--outdoor{--face:#ffc400;--side:#e08700;--top:#ffe680}
+.tmap-pin--outdoor .t3d-body{left:-3px;top:-24px;width:54px;height:66px}
+.tmap-pin--outdoor .t3d-pole{top:42px;width:9px;height:27px;margin-left:-4.5px}
+.tmap-pin--outdoor .t3d-face{border-width:3px;color:#1a1000;box-shadow:0 0 26px var(--face)}
+.tmap-pin--outdoor .t3d-face small{font-size:7px;letter-spacing:.06em}
+.tmap-pin--outdoor .t3d-face b{font-size:26px;text-shadow:none}
+.tmap-pin--outdoor .t3d-lift:before{content:"";position:absolute;left:-18px;right:-18px;top:-52px;height:60px;background:linear-gradient(0deg,#ffc40066,transparent);clip-path:polygon(32% 100%,68% 100%,100% 0,0 0);animation:t3d-beam 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes t3d-beam{0%,100%{opacity:.35}50%{opacity:1}}
+.tmap-pin.is-current .t3d-face{color:#fff}
+.tmap-pin.is-current{--face:#17a85a;--side:#0a5c30;--top:#5ee59a}
+.tmap-pin u{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:6px 10px;border-radius:999px;background:#17a85a;color:#fff;font:800 10px "Space Grotesk",sans-serif;letter-spacing:.1em;text-decoration:none;white-space:nowrap}
+.tmap-stage.is-intro .t3d-lift{animation:t3d-drop .7s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(1s + var(--i) * .18s)}
+@keyframes t3d-turn{0%,100%{transform:rotateY(-30deg)}50%{transform:rotateY(18deg)}}
+@keyframes t3d-ring{0%{transform:scale(.5,.25);opacity:1}100%{transform:scale(1.8,.9);opacity:0}}
+@keyframes t3d-shine{0%,55%{left:-80%}100%{left:160%}}
+@keyframes t3d-drop{from{opacity:0;transform:translate(var(--dx),-60px)}}
+.tmap-reset{position:absolute;top:12px;right:12px;z-index:1001;min-height:40px;padding:9px 15px;border:1px solid #ffffff40;border-radius:999px;background:#000c;color:#fff;font:800 10px "Space Grotesk",sans-serif;letter-spacing:.08em;cursor:pointer}
+.tmap-card{position:absolute;left:14px;bottom:26px;z-index:1002;display:flex;gap:14px;width:min(360px,calc(100% - 28px));padding:12px;border:1px solid #ff5a00;border-radius:16px;background:#0d0d0df5;box-shadow:0 20px 45px rgba(0,0,0,.6)}
+.tmap-card[hidden]{display:none}
+.tmap-card.is-right{left:auto;right:14px}
+.tmap-card.is-top{bottom:auto;top:62px}
+.tmap-card-media{flex:none;width:92px}
+.tmap-card-media img{width:92px;height:150px;border-radius:10px;object-fit:cover}
+.tmap-card>div{display:grid;align-content:start;gap:4px;min-width:0}
+.tmap-card strong{padding-right:26px;font:700 16px/1.2 "Space Grotesk",sans-serif}
+.tmap-card small{color:#aaa;font-size:12px;line-height:1.4}
+.tmap-card em{color:#7dffad;font-size:12px;font-style:normal;font-weight:700}
+.tmap-card p{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.tmap-card p>*{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border-radius:999px;font:800 10px "Space Grotesk",sans-serif;letter-spacing:.05em;color:#fff}
+.tmap-open{background:#ff5800}
+.tmap-zap{background:#128c4a}
+.tmap-here{border:1px solid #17a85a}
+.tmap-close{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:#222;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.tmap-pager{position:fixed;left:50%;bottom:16px;z-index:90;transform:translateX(-50%);display:flex;align-items:stretch;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:6px;border:1px solid #ff5a00;border-radius:999px;background:#0d0d0df2;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.tmap-pager a{display:flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:46px;padding:6px 16px;border-radius:999px;color:#fff;font:800 12px "Space Grotesk",sans-serif;white-space:nowrap}
+.tmap-pager a:hover{background:#ff5800}
+.tmap-pager .tmap-pager-here{flex-direction:column;gap:2px;min-width:0}
+.tmap-pager-here small{overflow:hidden;max-width:100%;color:#bbb;font-size:10px;text-overflow:ellipsis}
+body.has-tmap-pager .catalog-footer{padding-bottom:120px}
+body.catalog-menu-open .tmap-pager{display:none}
+
+@media(max-width:860px){
+  .tmap-pin u{display:none}
+  .tmap-section{padding:44px 0}
+  .tmap-layout{display:flex;flex-direction:column;height:auto;gap:12px}
+  .tmap-stage{order:-1;height:min(62vh,500px);min-height:380px}
+  /* no celular a lista vira um carrossel que desliza com o dedo */
+  .tmap-list{display:flex;gap:10px;padding:0 0 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
+  .tmap-list li{flex:0 0 82%;margin:0;scroll-snap-align:start}
+  .tmap-card{left:8px;bottom:24px;width:calc(100% - 16px)}
+  .tmap-card.is-right{left:8px;right:auto}
+  .tmap-card.is-top{bottom:auto;top:62px}
+}
+@media(max-width:560px){.tmap-pager a>span{display:none}}
+@media(prefers-reduced-motion:reduce){.t3d-body,.t3d-face:after,.t3d-ground:after,.t3d-lift:before{animation:none}}

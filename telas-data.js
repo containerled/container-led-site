@@ -2,6 +2,8 @@ window.CONTAINER_LED_TELAS = Object.freeze([
   Object.freeze({
     id: 1,
     slug: "anselmo-alves",
+    latitude: -18.9102645,
+    longitude: -48.2491218,
     nome: "Anselmo Alves dos Santos — Pátio Sabiá",
     tipo: "Outdoor",
     endereco: "Av. Anselmo Alves dos Santos, 1056",
@@ -28,6 +30,8 @@ window.CONTAINER_LED_TELAS = Object.freeze([
   Object.freeze({
     id: 2,
     slug: "lion-gym-fundinho",
+    latitude: -18.9215429,
+    longitude: -48.2817478,
     nome: "Lion Gym Fitness Center",
     tipo: "Totem",
     variante: "Full",
@@ -57,6 +61,8 @@ window.CONTAINER_LED_TELAS = Object.freeze([
   Object.freeze({
     id: 3,
     slug: "terminal-central",
+    latitude: -18.9140061,
+    longitude: -48.2761088,
     nome: "Terminal Central",
     tipo: "Totem",
     variante: "Full",
@@ -86,6 +92,8 @@ window.CONTAINER_LED_TELAS = Object.freeze([
   Object.freeze({
     id: 4,
     slug: "container-barber-club-santa-monica",
+    latitude: -18.9166607,
+    longitude: -48.2477827,
     nome: "Container Barber Club — Santa Mônica",
     tipo: "Totem",
     variante: "Full",
@@ -146,6 +154,8 @@ window.CONTAINER_LED_TELAS = Object.freeze([
   Object.freeze({
     id: 6,
     slug: "twenty-one-company",
+    latitude: -18.9244061,
+    longitude: -48.2146252,
     nome: "Academia Twenty One Company — Unidade 2",
     tipo: "Totem",
     variante: "Full",
