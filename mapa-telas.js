@@ -107,7 +107,7 @@
 
     const fit = () => {
       if (!map || !visible.length) return;
-      map.fitBounds(visible.map(t => [t.latitude, t.longitude]), { paddingTopLeft: [56, 124], paddingBottomRight: [56, 40], maxZoom: 15 });
+      map.fitBounds(visible.map(t => [t.latitude, t.longitude]), { paddingTopLeft: [56, window.innerWidth > 860 ? 156 : 124], paddingBottomRight: [56, 40], maxZoom: 15 });
     };
 
     /* Lista: passar o mouse ou focar mostra o ponto no mapa; clicar abre a tela */
