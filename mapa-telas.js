@@ -110,10 +110,23 @@
       map.fitBounds(visible.map(t => [t.latitude, t.longitude]), { paddingTopLeft: [56, window.innerWidth > 860 ? 156 : 124], paddingBottomRight: [56, 40], maxZoom: 15 });
     };
 
+    /* O Leaflet ignora um novo enquadramento enquanto o zoom está animando: espera terminar */
+    const refit = () => {
+      if (!map) return;
+      if (map._animatingZoom) map.once("zoomend", () => setTimeout(refit));
+      else fit();
+    };
+
     /* Lista: passar o mouse ou focar mostra o ponto no mapa; clicar abre a tela */
     items.forEach((li, slug) => {
       const t = telas.find(x => x.slug === slug);
-      const preview = () => { highlight(slug); showCard(t); if (map) map.panTo([t.latitude, t.longitude]); };
+      const preview = () => {
+        highlight(slug);
+        /* o mapa só se move se a tela estiver fora da área visível */
+        const position = [t.latitude, t.longitude];
+        if (map && !map.getBounds().pad(-.1).contains(position)) map.panTo(position, { animate: false });
+        showCard(t);
+      };
       if (canHover) li.addEventListener("mouseenter", preview);
       li.addEventListener("focusin", preview);
     });
@@ -130,11 +143,11 @@
       });
       card.hidden = true;
       highlight(null);
-      fit();
+      refit();
       spread();
     }));
 
-    root.querySelector(".tmap-reset").addEventListener("click", () => { card.hidden = true; highlight(current ? current.slug : null); fit(); });
+    root.querySelector(".tmap-reset").addEventListener("click", () => { clearTimeout(hideTimer); card.hidden = true; highlight(current ? current.slug : null); refit(); });
 
     loadLeaflet().then(() => {
       /* scrollWheelZoom desligado para a roda do mouse continuar rolando a página */
