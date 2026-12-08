@@ -84,3 +84,19 @@
   window.addEventListener("hashchange", fromAddress);
   fromAddress();
 })();
+
+/* card do Instagram: inclina e o foguete acompanha o mouse ou o dedo */
+(() => {
+  const card = document.querySelector(".ig-card");
+  if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const mover = event => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--x", ((event.clientX - box.left) / box.width - .5).toFixed(2));
+    card.style.setProperty("--y", ((event.clientY - box.top) / box.height - .5).toFixed(2));
+  };
+  const soltar = () => { card.style.removeProperty("--x"); card.style.removeProperty("--y"); };
+  card.addEventListener("pointermove", mover, { passive: true });
+  card.addEventListener("pointerdown", mover, { passive: true });
+  card.addEventListener("pointerleave", soltar);
+  card.addEventListener("pointercancel", soltar);
+})();
