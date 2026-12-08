@@ -1,0 +1,29 @@
+/* Oferta de saída */
+.saida{width:min(780px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:0;overflow:auto;border:3px solid #ff5800;border-radius:22px;background:radial-gradient(circle at 50% 0,#4a1c00,#0b0b0b 62%);color:#fff;box-shadow:0 30px 90px #000,0 0 60px #ff580066}
+.saida::backdrop{background:#000d;backdrop-filter:blur(4px)}
+.saida[open]{animation:saida-in .45s cubic-bezier(.2,1.5,.4,1)}
+.saida-box{padding:28px 26px 18px;text-align:center;font-family:Manrope,Arial,sans-serif}
+.saida .saida-alerta{display:inline-block;margin:0 0 12px;padding:9px 18px;border-radius:999px;background:#ffc400;color:#1a1000;font:800 13px "Space Grotesk",sans-serif;letter-spacing:.14em;animation:saida-pulse 1.2s ease-in-out infinite}
+.saida h2{margin:0 0 10px;color:#fff;font:700 clamp(24px,4.4vw,38px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.02em;text-transform:none}
+.saida .saida-texto{max-width:540px;margin:0 auto 20px;color:#ddd;font-size:15px;line-height:1.5}
+.saida-texto strong{color:#ffc400}
+.saida-caminhos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.saida-caminho{display:flex;flex-direction:column;gap:8px;padding:18px 16px;border:2px solid #ffffff26;border-radius:16px;background:#141414;color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
+.saida-caminho:hover,.saida-caminho:focus-visible{transform:translateY(-4px);border-color:#ff5800}
+.saida-caminho small{color:#ff7a2e;font:800 11px "Space Grotesk",sans-serif;letter-spacing:.18em}
+.saida-caminho strong{font:700 20px/1.15 "Space Grotesk",sans-serif}
+.saida-caminho span{color:#bbb;font-size:13px;line-height:1.45}
+.saida-caminho b{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:auto;padding:10px 14px;border-radius:999px;background:#17a34a;font:800 12px/1.25 "Space Grotesk",sans-serif;letter-spacing:.03em}
+.saida-recusar{margin-top:14px;padding:10px;border:0;background:none;color:#8d8d8d;font:500 12px Manrope,Arial,sans-serif;text-decoration:underline;cursor:pointer}
+@keyframes saida-in{from{opacity:0;transform:scale(.85)}}
+@keyframes saida-pulse{50%{transform:scale(1.07)}}
+@media(max-width:600px){
+  .saida-box{padding:18px 14px 10px}
+  .saida .saida-texto{margin-bottom:12px;font-size:13px}
+  .saida-caminhos{grid-template-columns:1fr;gap:10px}
+  .saida-caminho{gap:5px;padding:12px}
+  .saida-caminho strong{font-size:17px}
+  .saida-caminho span{font-size:12px}
+  .saida-caminho b{min-height:46px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.saida[open],.saida .saida-alerta{animation:none}}

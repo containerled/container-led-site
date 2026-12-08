@@ -9,11 +9,44 @@
 @keyframes map-cta-arrow{50%{transform:translateX(7px)}}
 .swipe-hint{display:none}
 
-/* 2. Soluções: no celular os cartões deslizam com o dedo */
+/* 2. Soluções em carrossel (computador e celular) */
+#solucoes .carousel{position:relative}
+#solucoes .solutions-video-grid{display:flex;gap:16px;padding:6px 2px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ff5a00 #222}
+#solucoes .solution-video-card{flex:0 0 270px;scroll-snap-align:start;opacity:1;transform:none}
+#solucoes .solution-video-card:hover{transform:translateY(-5px)}
+.carousel-arrow{position:absolute;top:40%;z-index:5;width:52px;height:52px;border:0;border-radius:50%;background:#ff5800;color:#fff;font-size:32px;line-height:1;box-shadow:0 10px 30px #000b;cursor:pointer}
+.carousel-arrow.is-prev{left:-12px}
+.carousel-arrow.is-next{right:-12px}
+.carousel-arrow:disabled{opacity:0;pointer-events:none}
+
+/* 3. Menos espaço vazio entre as seções */
+body .section{padding-block:64px}
+body #solucoes .solutions-grid-heading{margin-bottom:24px}
+
+/* 5. Abas de orçamento e simulador */
+.home-tabs{display:flex;justify-content:center;gap:10px;padding:34px 16px 22px;background:#0a0a0a}
+.home-tabs button{min-height:52px;padding:12px 26px;border:2px solid #ff5800;border-radius:999px;background:transparent;color:#fff;font:800 13px "Space Grotesk",sans-serif;letter-spacing:.05em;cursor:pointer}
+.home-tabs button[aria-pressed="true"]{background:#ff5800}
+body section.is-tab-off{display:none}
+.home-tabs~section#orcamento,.home-tabs~section#simulador{padding-top:24px}
+
+/* 6. Seções que abrem no clique */
+.fold-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(900px,calc(100% - 28px));min-height:68px;margin:0 auto;padding:14px 24px;border:1px solid #ffffff26;border-radius:16px;background:#141414;color:#fff;font:700 18px/1.2 "Space Grotesk",sans-serif;text-align:left;cursor:pointer;position:relative;z-index:3}
+.fold-bar b{color:#ff5800;font-size:30px;line-height:1;transition:transform .25s}
+.fold-bar[aria-expanded="true"]{margin-bottom:34px}
+.fold-bar[aria-expanded="true"] b{transform:rotate(45deg)}
+body section.is-folded{min-height:0;padding:7px 0;background:#0a0a0a}
+body section.is-folded>:not(.fold-bar){display:none}
+body section.is-folded:before,body section.is-folded:after{display:none}
+
 @media(max-width:640px){
-  #solucoes .solutions-video-grid{display:flex;gap:14px;margin:0 -14px;padding:0 14px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:14px;scrollbar-width:thin;scrollbar-color:#ff5a00 #222}
-  #solucoes .solution-video-card{flex:0 0 76%;scroll-snap-align:start;opacity:1;transform:none}
-  #solucoes .swipe-hint{display:block;margin:0 0 14px;color:#ff7a2e;font:800 12px "Space Grotesk",sans-serif;letter-spacing:.1em;text-align:center;text-transform:uppercase}
+  #solucoes .solutions-video-grid{gap:14px;margin:0 -14px;padding-inline:14px;scroll-padding-inline:14px}
+  #solucoes .solution-video-card{flex-basis:76%}
+  #solucoes .swipe-hint{display:block;margin:0 0 10px;color:#ff7a2e;font:800 12px "Space Grotesk",sans-serif;letter-spacing:.1em;text-align:center;text-transform:uppercase}
+  .carousel-arrow{display:none}
+  body .section{padding-block:44px}
+  .home-tabs{gap:8px;padding-inline:10px}
+  .home-tabs button{flex:1;padding-inline:10px;font-size:11px}
   .map-cta{margin-bottom:26px;border-radius:14px}
   .map-cta-button{min-height:50px;font-size:13px}
 

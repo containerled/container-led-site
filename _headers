@@ -36,3 +36,12 @@
 
 /home-melhorias.css
   Cache-Control: public, max-age=300, must-revalidate
+
+/home-interativo.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/saida.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/saida.css
+  Cache-Control: public, max-age=300, must-revalidate
