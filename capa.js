@@ -6,7 +6,7 @@
   const telas = (window.CONTAINER_LED_TELAS || []).filter(t => Number.isFinite(t.latitude) && Number.isFinite(t.longitude));
   if (!card || !telas.length) return;
 
-  /* dados da imagem de fundo (assets/mapa-uberlandia-fundo-v1.webp): centro, zoom 13, 760x570 */
+  /* dados da imagem de fundo (assets/mapa-uberlandia-fundo-v2.webp): centro, zoom 13, 760x570 */
   const LAT = -18.92837146646969, LNG = -48.24817657470703, W = 760, H = 570, WORLD = 256 * 2 ** 13;
   const px = (lat, lng) => {
     const sin = Math.sin(lat * Math.PI / 180);

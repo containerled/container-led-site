@@ -31,7 +31,7 @@
   if (quote && simulator) {
     const tabs = make(`<div class="home-tabs" role="group" aria-label="Como você quer continuar">
       <button type="button" data-tab="orcamento">PEDIR ORÇAMENTO</button>
-      <button type="button" data-tab="simulador">SIMULAR MEU PAINEL</button></div>`);
+      <button type="button" data-tab="simulador">MONTE SEU PAINEL DIGITAL</button></div>`);
     quote.before(tabs);
     showTab = id => {
       [quote, simulator].forEach(section => section.classList.toggle("is-tab-off", section.id !== id));

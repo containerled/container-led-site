@@ -17,8 +17,7 @@
     [".ajuda-painel", "duvidas"],
     [".screen-price-link", "preco da tela"],
     [".screen-whatsapp", "pagina da tela"],
-    ["#simulator-whatsapp", "simulador"],
-    [".faq-section", "perguntas frequentes"],
+        [".faq-section", "perguntas frequentes"],
     ["footer", "rodape"],
     [".quote-section, #orcamento", "fale conosco"]
   ];
@@ -65,8 +64,9 @@
   const open = window.open;
   window.open = function (href, ...rest) {
     if (typeof href === "string" && href.startsWith("https://wa.me/")) {
-      count("formulario");
-      href = mark(href, "formulario");
+      const origem = decodeURIComponent(href).includes("Montador de painel") ? "montador de painel" : "formulario";
+      count(origem);
+      href = mark(href, origem);
     }
     return open.call(window, href, ...rest);
   };

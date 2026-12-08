@@ -56,16 +56,6 @@ body section.is-folded:before,body section.is-folded:after{display:none}
 }
 @media(prefers-reduced-motion:reduce){.map-cta-button b{animation:none}}
 
-/* 7. Centralização: texto e vídeo formam um bloco único no meio da página */
-.hero-cinema .hero-content{text-align:center}
-.hero-cinema h1,.hero-cinema .hero-content>p{margin-inline:auto}
-.hero-cinema .hero-stats{justify-content:center;text-align:center}
-.hero-cinema:before{display:none}
-@media(min-width:961px){
-  body .hero-layout{grid-template-columns:minmax(0,640px) minmax(0,380px);justify-content:center;gap:clamp(40px,5vw,80px);min-height:min(100svh,860px);padding-block:92px 28px}
-  body .hero-video-shell{justify-self:center;max-width:380px;height:min(76vh,680px)}
-}
-
 /* 8. Cartões Outdoor e Totem mais baixos, lado a lado também no celular */
 body .ads-versus{max-width:1000px;margin:0 auto 26px;grid-template-columns:1fr 1fr}
 body .ads-option{aspect-ratio:auto;height:340px;min-height:0}

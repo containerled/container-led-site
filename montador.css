@@ -1,0 +1,36 @@
+/* Montador do painel digital */
+body #simulador{padding:26px 0 56px;background:#0a0a0a}
+.montador-titulo{margin:0 0 20px;color:#fff;font:700 clamp(25px,3.4vw,40px)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.02em;text-align:center}
+.montador-titulo em{color:#ff5800;font-style:normal}
+.montador{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;max-width:1040px;margin:0 auto}
+.montador-palco,.montador-controles{min-width:0;padding:16px;border:1px solid #ffffff1f;border-radius:20px;background:#121212}
+.montador-palco{display:flex;flex-direction:column;gap:12px}
+.montador-palco svg{flex:1;width:100%;min-height:320px;height:320px;border-radius:12px;background:radial-gradient(ellipse at 50% 40%,#2a1a10,#0b0b0b 75%)}
+.montador-numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
+.montador-numeros div{padding:9px 4px;border-radius:10px;background:#1b1b1b;text-align:center}
+.montador-numeros dt{color:#999;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.montador-numeros dd{margin:2px 0 0;color:#fff;font:700 15px/1.2 "Space Grotesk",sans-serif}
+.montador-controles{display:grid;align-content:start;gap:16px;color:#fff}
+.montador label{display:grid;gap:7px;color:#bbb;font:800 11px "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.montador select,.montador input:not([type="range"]):not([type="checkbox"]){width:100%;min-height:48px;padding:10px 14px;border:1px solid #ffffff2e;border-radius:12px;background:#0d0d0d;color:#fff;font-size:16px}
+.montador-medida{display:grid;gap:6px}
+.montador-medida>div{display:flex;justify-content:space-between;align-items:baseline;color:#bbb;font:800 11px "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.montador-medida output{color:#ff6a14;font:700 24px "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none}
+.montador-medida>p{display:flex;align-items:center;gap:10px;margin:0}
+.montador-medida input[type="range"]{flex:1;min-width:0;height:44px;margin:0;accent-color:#ff5800;cursor:pointer}
+.montador-medida button{flex:none;width:44px;height:44px;border:1px solid #ff5800;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}
+.montador button:disabled,.montador input:disabled{opacity:.35;cursor:default}
+.montador-nota{margin:0;color:#8d8d8d;font-size:11px;line-height:1.5}
+.montador-enviar{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:999px;background:#25d366;color:#07240f;font:800 13px "Space Grotesk",sans-serif;cursor:pointer}
+.montador-enviar[hidden],.montador form[hidden]{display:none}
+.montador form{display:grid;gap:12px}
+.montador .montador-aceite{display:flex;align-items:flex-start;gap:9px;font:500 12px/1.45 Manrope,sans-serif;letter-spacing:0;text-transform:none}
+.montador-aceite input{flex:none;width:20px;height:20px;margin:0;accent-color:#ff5800}
+.montador-aceite a{color:#ff7a2e;text-decoration:underline}
+#montador-status{color:#7dffad;font-size:12px;text-align:center}
+@media(max-width:860px){
+  .montador{grid-template-columns:minmax(0,1fr)}
+  .montador-palco,.montador-controles{padding:12px}
+  .montador-palco svg{height:260px;min-height:260px}
+  .montador-numeros{grid-template-columns:repeat(2,1fr)}
+}

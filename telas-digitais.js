@@ -13,12 +13,12 @@
   const mapsButton = (tela, buttonClass) => `<a class="catalog-button ${buttonClass} screen-maps-button" href="${esc(tela.googleMaps)}" target="_blank" rel="noopener">${mapsPinIcon}VER NO GOOGLE MAPS ↗</a>`;
   const playPauseButton = `<button class="screen-media-playpause" type="button" aria-label="Reproduzir vídeo"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>`;
   const media = (tela, large = false) => present(tela.video)
-    ? `<video class="screen-media-video" muted loop playsinline preload="metadata" poster="${esc(tela.imagem)}" aria-label="${esc(tela.imagemAlt || tela.nome)}"><source src="${esc(tela.video)}" type="video/mp4">Seu navegador não suporta vídeos HTML5.</video>${playPauseButton}`
+    ? `<video class="screen-media-video" muted loop playsinline preload="none" poster="${esc(tela.imagem)}" aria-label="${esc(tela.imagemAlt || tela.nome)}"><source src="${esc(tela.video)}" type="video/mp4">Seu navegador não suporta vídeos HTML5.</video>${playPauseButton}`
     : tela.imagem
       ? `<img src="${esc(tela.imagem)}" alt="${esc(tela.imagemAlt || tela.nome)}" loading="${large ? "eager" : "lazy"}">`
       : `<div class="screen-placeholder" role="img" aria-label="Imagem da ${esc(tela.nome)} em breve"><span>IMAGEM EM BREVE</span></div>`;
   const catalogMedia = (tela) => present(tela.catalogVideo)
-    ? `<video class="screen-media-video" muted loop playsinline preload="metadata" poster="${esc(tela.imagem)}" aria-label="${esc(tela.imagemAlt || tela.nome)}"><source src="${esc(tela.catalogVideo)}" type="video/mp4">Seu navegador não suporta vídeos HTML5.</video>${playPauseButton}`
+    ? `<video class="screen-media-video" muted loop playsinline preload="none" poster="${esc(tela.imagem)}" aria-label="${esc(tela.imagemAlt || tela.nome)}"><source src="${esc(tela.catalogVideo)}" type="video/mp4">Seu navegador não suporta vídeos HTML5.</video>${playPauseButton}`
     : media(tela);
 
   const setMenu = () => {

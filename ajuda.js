@@ -11,7 +11,7 @@
     ["Como funciona o pagamento?", "Trabalhamos com todas as formas de pagamento e atendemos com a que melhor se encaixa no seu perfil."],
     ["Qual o contrato mínimo?", "Temos períodos padronizados e também personalizamos. Fale com a gente para cotar."],
     ["Quando meu anúncio entra no ar?", "Depende da produção da arte e da disponibilidade da tela. O prazo exato vem junto com a cotação."],
-    ["Quero comprar um painel de LED", 'Atendemos todo o Brasil. Faça uma <a href="/#simulador">simulação grátis</a> ou chame a equipe.']
+    ["Quero comprar um painel de LED", 'Atendemos todo o Brasil. Faça uma <a href="/#simulador">montagem do seu painel</a> ou chame a equipe.']
   ];
 
   const zap = assunto => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(
