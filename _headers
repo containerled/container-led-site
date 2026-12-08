@@ -70,8 +70,6 @@
 /home-v2.css
   Cache-Control: public, max-age=300, must-revalidate
 
-/home-v2.js
-  Cache-Control: public, max-age=300, must-revalidate
 
 /montador.css
   Cache-Control: public, max-age=300, must-revalidate
