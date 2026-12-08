@@ -8,7 +8,7 @@ body #paineis{padding-top:118px}
 @keyframes slogan-pulsa{0%,45%,100%{transform:scale(1);text-shadow:0 0 14px #ff580059}22%{transform:scale(1.035);text-shadow:0 0 32px #ff5800cc}}
 
 /* ---------- Instagram: mascote à esquerda, botão de seguir à direita ---------- */
-.instagram-cta-banner{position:relative;overflow:hidden;flex-wrap:nowrap;justify-content:space-between;gap:12px;max-width:620px;margin-inline:auto;padding:18px 24px}
+.instagram-cta-banner{position:relative;overflow:hidden;flex-wrap:nowrap;justify-content:space-between;gap:18px;max-width:900px;margin-inline:auto;padding:18px 24px}
 .instagram-cta-banner:after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,#ffffff17,transparent);transform:translateX(-120%);animation:insta-passa 4.5s ease-in-out infinite;pointer-events:none}
 @keyframes insta-passa{0%,45%{transform:translateX(-120%)}80%,100%{transform:translateX(320%)}}
 
@@ -35,7 +35,10 @@ body #paineis{padding-top:118px}
 @keyframes ig-gira{0%,100%{transform:perspective(300px) rotateY(-32deg) rotateX(8deg) translateY(0)}50%{transform:perspective(300px) rotateY(32deg) rotateX(8deg) translateY(-6px)}}
 
 @media(max-width:640px){
-  .instagram-cta-banner{gap:6px;padding:16px 12px}
+  /* no celular os três não cabem lado a lado: texto em cima, mascote e botão embaixo */
+  .instagram-cta-banner{flex-wrap:wrap;justify-content:center;row-gap:8px;column-gap:4px;padding:16px 8px}
+  .ig-mascote{width:116px;height:116px}
+  .instagram-cta-copy{order:-1;flex:1 1 100%;justify-items:center;text-align:center}
   .ig-botao{gap:12px;padding:12px 14px 12px 12px;border-radius:18px}
   .ig-3d{width:46px;height:46px}
   .ig-3d i,.ig-3d b{border-radius:13px}
