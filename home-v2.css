@@ -7,45 +7,89 @@ body #paineis{padding-top:118px}
 .slogan em{display:inline-block;color:#ff5800;font:inherit;letter-spacing:inherit;font-style:normal;text-shadow:0 0 14px #ff580059;animation:slogan-pulsa 3s ease-in-out infinite}
 @keyframes slogan-pulsa{0%,45%,100%{transform:scale(1);text-shadow:0 0 14px #ff580059}22%{transform:scale(1.035);text-shadow:0 0 32px #ff5800cc}}
 
-/* ---------- Instagram: só o arroba e o convite para seguir ----------
-   ciclo de 4s: o ponteiro clica em Seguir, o botão vira "Seguindo" e sobem corações */
-.instagram-cta-section{padding:34px 0}
-.ig-card{display:grid;grid-template-columns:180px minmax(0,1fr) 210px;align-items:center;gap:16px;max-width:900px;margin:0 auto;padding:18px 26px 18px 18px;overflow:hidden;border:1px solid #ffffff1f;border-radius:26px;background:#111;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;transition:border-color .2s,transform .2s}
-.ig-card:hover{border-color:#ffffff4d;transform:translateY(-3px)}
-.ig-card:active{transform:scale(.98)}
-.ig-voo{display:block;width:180px;height:170px}
-.ig-voo img{display:block;width:170px;height:170px;margin:0 auto;animation:ig-voa 3.2s ease-in-out infinite}
-@keyframes ig-voa{0%,100%{transform:translate(-4px,5px) rotate(-3deg)}50%{transform:translate(8px,-7px) rotate(4deg)}}
-.ig-arroba{font:inherit;font-size:clamp(30px,3.8vw,44px);line-height:1.2;letter-spacing:-.02em;text-align:center}
+/* ---------- Instagram: arte nas cores oficiais, com a prévia do perfil ----------
+   ciclo de 4s: o ponteiro clica em Seguir, sobem corações e aparece "+1 seguidor" */
+.instagram-cta-section{padding:44px 0}
+.ig-card{--instagram:linear-gradient(45deg,#ffd600,#ff7a00 20%,#ff0169 45%,#d300c5 70%,#7638fa);position:relative;isolation:isolate;display:grid;grid-template-columns:200px minmax(0,1fr) 320px;align-items:center;gap:12px;max-width:1000px;height:390px;margin:0 auto;padding:0 26px 0 20px;overflow:hidden;border-radius:30px;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;background:linear-gradient(108deg,#1c0a3d 0%,#3d1272 30%,#86149a 52%,#d9156f 72%,#ff6a1f 90%,#ffc43d 106%);box-shadow:0 24px 60px #d300c52e;transition:transform .25s,box-shadow .25s}
+.ig-card:hover{transform:translateY(-4px);box-shadow:0 30px 70px #ff016952}
+.ig-card:active{transform:scale(.985)}
+/* luzes que passeiam pelo fundo, e uma trama de pontos de LED */
+.ig-luz{position:absolute;z-index:-1;inset:-30%;background:radial-gradient(circle at 24% 66%,#7638facc,transparent 24%),radial-gradient(circle at 56% 30%,#ff0169a6,transparent 22%),radial-gradient(circle at 74% 70%,#ffb000a6,transparent 21%);animation:ig-luz 9s ease-in-out infinite alternate}
+@keyframes ig-luz{from{transform:translate(-5%,-3%) rotate(-5deg)}to{transform:translate(6%,4%) rotate(7deg)}}
+.ig-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/16px 16px;opacity:.16;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%)}
+.ig-card:after{content:"";position:absolute;inset:0;border:1px solid #ffffff40;border-radius:30px;pointer-events:none}
 
-.ig-acao{position:relative;display:grid;justify-items:center;gap:16px;padding:6px 0 10px}
-.ig-3d,.ig-seguir{--instagram:linear-gradient(45deg,#ffd600,#ff7a00 20%,#ff0169 45%,#d300c5 70%,#7638fa)}
-.ig-3d{position:relative;display:block;width:66px;height:66px;transform-style:preserve-3d;animation:ig-gira 4s ease-in-out infinite}
-.ig-3d i,.ig-3d b{position:absolute;inset:0;border-radius:19px}
-.ig-3d i{background:#8a1a72;transform:translateZ(calc(var(--z) * -1px))}
-.ig-3d b{display:grid;place-items:center;background:var(--instagram)}
-.ig-3d svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:1.9}
-@keyframes ig-gira{0%,100%{transform:perspective(300px) rotateY(-26deg) rotateX(8deg)}50%{transform:perspective(300px) rotateY(26deg) rotateX(8deg)}}
+.ig-voo{display:block;width:200px}
+.ig-voo img{display:block;width:196px;height:196px;filter:drop-shadow(0 16px 22px #12022ab3);animation:ig-voa 3.2s ease-in-out infinite}
+@keyframes ig-voa{0%,100%{transform:translate(-4px,7px) rotate(-3deg)}50%{transform:translate(8px,-9px) rotate(4deg)}}
 
-.ig-seguir{display:grid;place-items:center;min-width:178px;min-height:50px;padding:10px 22px;border-radius:14px;background:var(--instagram);font-size:20px;animation:ig-aperta 4s ease infinite}
+.ig-chamada{display:grid;justify-items:center;gap:16px;text-align:center}
+.ig-marca{display:inline-flex;align-items:center;gap:9px;font-size:19px}
+.ig-marca svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.9}
+.ig-arroba{font:inherit;font-size:clamp(34px,4vw,46px);line-height:1.15;letter-spacing:-.025em;text-shadow:0 4px 22px #12022a80}
+.ig-acao{position:relative;display:block;padding:4px 0}
+.ig-seguir{display:grid;place-items:center;min-width:230px;min-height:56px;padding:10px 22px;border:2px solid #fff;border-radius:16px;background:var(--instagram);font-size:21px;box-shadow:0 14px 30px #12022a73;animation:ig-aperta 4s ease infinite}
 .ig-seguir span{grid-area:1/1;animation:ig-antes 4s steps(1) infinite}
 .ig-seguir span+span{opacity:0;animation-name:ig-depois}
 @keyframes ig-aperta{0%,38%,48%,100%{transform:scale(1)}43%{transform:scale(.9)}56%{transform:scale(1.08)}}
 @keyframes ig-antes{0%,100%{opacity:1}43%{opacity:0}85%{opacity:1}}
 @keyframes ig-depois{0%,100%{opacity:0}43%{opacity:1}85%{opacity:0}}
+.ig-dedo{position:absolute;right:20px;bottom:-14px;width:34px;height:34px;fill:#fff;stroke:#12022a;stroke-width:1.3;filter:drop-shadow(0 3px 4px #0009);animation:ig-clica 4s ease-in-out infinite}
+@keyframes ig-clica{0%,10%{transform:translate(20px,14px)}38%{transform:translate(-24px,-14px) scale(1)}43%{transform:translate(-24px,-14px) scale(.82)}50%{transform:translate(-24px,-14px) scale(1)}80%,100%{transform:translate(20px,14px)}}
+.ig-acao em{position:absolute;left:50%;top:22px;color:#fff;font-size:22px;font-style:normal;opacity:0;pointer-events:none;animation:ig-coracao 4s ease-out infinite}
+.ig-acao em:nth-of-type(1){--vai:-150px}
+.ig-acao em:nth-of-type(2){--vai:136px;font-size:30px;color:#ff4f8f;animation-delay:.15s}
+.ig-acao em:nth-of-type(3){--vai:-128px;font-size:16px;color:#ffc43d;animation-delay:.3s}
+@keyframes ig-coracao{0%,43%{opacity:0;transform:translate(0,0) scale(.4)}50%{opacity:1}80%,100%{opacity:0;transform:translate(var(--vai),-46px) scale(1.15)}}
 
-.ig-dedo{position:absolute;right:20px;bottom:-4px;width:32px;height:32px;fill:#fff;stroke:#111;stroke-width:1.3;filter:drop-shadow(0 3px 4px #0009);animation:ig-clica 4s ease-in-out infinite}
-@keyframes ig-clica{0%,10%{transform:translate(18px,16px)}38%{transform:translate(-18px,-12px) scale(1)}43%{transform:translate(-18px,-12px) scale(.82)}50%{transform:translate(-18px,-12px) scale(1)}80%,100%{transform:translate(18px,16px)}}
+/* celular com a prévia do perfil */
+.ig-palco{position:relative;align-self:stretch;display:block}
+.ig-fone{position:absolute;left:50%;top:30px;width:232px;height:430px;margin-left:-116px;padding:8px;border-radius:38px;background:#0b0710;box-shadow:0 0 0 2px #ffffff59,0 30px 50px #1c0a3d99;animation:ig-fone 6s ease-in-out infinite}
+@keyframes ig-fone{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(3deg) translateY(-9px)}}
+.ig-tela{display:flex;flex-direction:column;gap:9px;height:100%;padding:12px 0 0;overflow:hidden;border-radius:31px;background:#fff;color:#141414;font-size:10px;font-weight:500;line-height:1.3;text-align:left}
+.ig-topo{font-size:13px;font-weight:700;text-align:center}
+.ig-perfil{display:flex;align-items:center;gap:18px;padding:0 14px}
+.ig-story{position:relative;display:grid;place-items:center;flex:none;width:62px;height:62px}
+.ig-story:before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--instagram);animation:ig-roda 4s linear infinite}
+.ig-story i{position:relative;width:54px;height:54px;border:2px solid #fff;border-radius:50%;background:#000 url(assets/container-led-logo.webp) 6px center/118px auto no-repeat}
+@keyframes ig-roda{to{transform:rotate(1turn)}}
+.ig-numero{display:grid;justify-items:center}
+.ig-numero b{font-size:17px}
+.ig-bio{display:grid;padding:0 14px}
+.ig-bio b{font-size:11px}
+.ig-destaques{display:flex;justify-content:space-around;padding:0 8px;font-size:8px}
+.ig-destaques span{display:grid;justify-items:center;gap:3px}
+.ig-destaques i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#161616;box-shadow:0 0 0 2px #fff,0 0 0 3px #d6d6d6;color:#ff5800;font-size:15px;font-style:normal}
+.ig-destaques span:first-child i{padding-top:6px;font-size:24px}
+.ig-destaques span:last-child i{background:#ff5800;color:#fff}
+.ig-feed{display:block;flex:1;min-height:0;overflow:hidden}
+.ig-feed>span{display:grid;gap:1px;animation:ig-rola 12s linear infinite}
+.ig-feed img{display:block;width:100%;height:auto}
+@keyframes ig-rola{to{transform:translateY(-50%)}}
 
-.ig-acao em{position:absolute;left:50%;bottom:44px;color:#ff0169;font-size:20px;font-style:normal;opacity:0;pointer-events:none;animation:ig-coracao 4s ease-out infinite}
-.ig-acao em:nth-of-type(1){--vai:-70px}
-.ig-acao em:nth-of-type(2){--vai:58px;font-size:26px;color:#d300c5;animation-delay:.15s}
-.ig-acao em:nth-of-type(3){--vai:-36px;font-size:15px;color:#ff7a00;animation-delay:.3s}
-@keyframes ig-coracao{0%,43%{opacity:0;transform:translate(0,0) scale(.4)}50%{opacity:1}80%,100%{opacity:0;transform:translate(var(--vai),-84px) scale(1.15)}}
+.ig-palco .ig-3d{position:absolute;left:-6px;top:52px;width:62px;height:62px;transform-style:preserve-3d;filter:drop-shadow(0 12px 14px #12022a80);animation:ig-gira 4s ease-in-out infinite}
+.ig-3d i,.ig-3d b{position:absolute;inset:0;border-radius:18px}
+.ig-3d i{background:#8a1a72;transform:translateZ(calc(var(--z) * -1px))}
+.ig-3d b{display:grid;place-items:center;background:var(--instagram);box-shadow:inset 0 0 0 1px #ffffff59}
+.ig-3d svg{width:43px;height:43px;fill:none;stroke:#fff;stroke-width:1.9}
+@keyframes ig-gira{0%,100%{transform:perspective(300px) rotateY(-26deg) rotateX(8deg) rotate(-8deg)}50%{transform:perspective(300px) rotateY(26deg) rotateX(8deg) rotate(-8deg)}}
 
-@media(max-width:700px){
-  .ig-card{grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;padding:14px 14px 20px}
-  .ig-arroba{font-size:34px}
+.ig-aviso{position:absolute;right:-10px;bottom:58px;display:flex;align-items:center;gap:8px;padding:9px 15px 9px 9px;border-radius:999px;background:#fff;color:#141414;font-size:14px;white-space:nowrap;box-shadow:0 12px 26px #12022a73;animation:ig-aviso 4s ease infinite}
+.ig-aviso i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--instagram);color:#fff;font-style:normal}
+@keyframes ig-aviso{0%,43%{opacity:0;transform:translateY(18px) scale(.7)}52%{opacity:1;transform:translateY(-4px) scale(1.06)}58%,86%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:0;transform:translateY(-12px) scale(.9)}}
+
+@media(max-width:900px){
+  .ig-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 330px;justify-items:center;gap:20px;max-width:460px;height:auto;padding:28px 14px 0;background:linear-gradient(172deg,#1c0a3d 0%,#3d1272 26%,#86149a 48%,#d9156f 70%,#ff6a1f 92%,#ffc43d 108%)}
+  .ig-chamada{gap:14px}
+  .ig-arroba{font-size:36px}
+  .ig-palco{width:100%;max-width:340px}
+  .ig-fone{top:12px;margin-left:-92px}
+  .ig-voo{position:absolute;z-index:2;left:-6px;bottom:8px;width:132px}
+  .ig-voo img{width:132px;height:132px}
+  .ig-palco .ig-3d{left:12px;top:30px;width:54px;height:54px}
+  .ig-3d i,.ig-3d b{border-radius:15px}
+  .ig-3d svg{width:37px;height:37px}
+  .ig-aviso{right:0;bottom:34px;font-size:13px}
 }
 
 @media(max-width:760px){
@@ -57,5 +101,6 @@ body #paineis{padding-top:118px}
 .text-link{padding-block:9px}
 
 @media(prefers-reduced-motion:reduce){
-  .slogan em,.ig-card *{animation:none!important}
+  .slogan em,.ig-card *,.ig-story:before{animation:none!important}
+  .ig-aviso{opacity:0}
 }
