@@ -41,3 +41,13 @@
   .capa-destaque img{width:32px;height:44px}
 }
 @media(prefers-reduced-motion:reduce){.capa-plano,.capa-palco:before,.capa-onda,.capa-tela,.capa-destaque{animation:none!important}}
+
+/* chamada para clicar: pergunta grande e o convite logo abaixo */
+.capa .capa-chamada{position:relative;overflow:hidden;flex-direction:column;gap:6px;padding:16px 14px 15px;letter-spacing:0}
+.capa-chamada strong{font:700 clamp(19px,5.4vw,28px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.capa-chamada>span{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:999px;background:#fff;color:#d84a00;font:800 12px "Space Grotesk",sans-serif;letter-spacing:.08em;animation:capa-convite 1.8s ease-in-out infinite}
+.capa-chamada>span b{font-size:16px}
+.capa-chamada:after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,#ffffff4d,transparent);transform:translateX(-120%);animation:capa-brilho 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes capa-convite{50%{transform:scale(1.07)}}
+@keyframes capa-brilho{0%,45%{transform:translateX(-120%)}80%,100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){.capa-chamada>span,.capa-chamada:after{animation:none!important}}
