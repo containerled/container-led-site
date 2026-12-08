@@ -5,9 +5,10 @@ export async function onRequest(context) {
   if (!assetResponse.ok) return assetResponse;
 
   const slug = String(context.params.slug || "");
+  const canonical = "https://containerled.com.br/telas-digitais/" + encodeURIComponent(slug);
   const html = (await assetResponse.text()).replace(
     "</head>",
-    `<script>window.CONTAINER_LED_TELA_SLUG=${JSON.stringify(slug)};<\/script></head>`
+    `<link rel="canonical" href="${canonical}"><script>window.CONTAINER_LED_TELA_SLUG=${JSON.stringify(slug).replace(/</g, "\\u003c")};<\/script></head>`
   );
   const headers = new Headers(assetResponse.headers);
   headers.set("content-type", "text/html; charset=UTF-8");

@@ -138,7 +138,7 @@ async function emailQuoteCopy() {
   try {
     const message = getQuoteMessage();
     await sendEmailCopy(message.subject, message.lines.join('\n'), 'formulario-contato');
-    setStatus(quoteStatus, 'Cópia enviada com sucesso para o e-mail de validação.');
+    setStatus(quoteStatus, 'Cópia enviada por e-mail com sucesso.');
     return true;
   } catch (error) {
     setStatus(quoteStatus, error.message, true);

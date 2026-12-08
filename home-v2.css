@@ -104,3 +104,10 @@ body #paineis{padding-top:118px}
   .slogan em,.ig-card *,.ig-story:before{animation:none!important}
   .ig-aviso{opacity:0}
 }
+
+/* rodapé: área de toque maior no celular */
+@media(max-width:760px){
+  .footer-social{gap:0}
+  .footer-social a{display:flex;align-items:center;gap:8px;min-height:40px}
+  .footer-bottom a{display:inline-block;padding:8px 0}
+}

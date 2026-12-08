@@ -170,3 +170,21 @@
 @keyframes sc-pulse{70%{box-shadow:0 0 0 9px rgba(53,230,127,0)}100%{box-shadow:0 0 0 0 rgba(53,230,127,0)}}
 @media (prefers-reduced-motion:reduce){.sc-label b{animation:none}}
 @media (max-width:600px){.screens-counter{width:100%;gap:18px;padding:20px 20px 20px 18px;min-height:0}.sc-number{font-size:78px}.sc-text p{font-size:15px;margin:8px 0 14px}.sc-label{font-size:11px;letter-spacing:.12em}}
+
+/* reserva a altura da tela enquanto o conteúdo é montado, para o rodapé não pular */
+#conteudo{min-height:100vh}
+/* ficha técnica: quatro colunas, sem texto espremido */
+@media(min-width:900px){
+  .screen-facts dl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}
+  .screen-facts dl>div:nth-child(4n+1){border-left:0}
+  .screen-facts dd{font-size:17px}
+}
+.catalog-footer-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 18px;font-size:13px}
+.catalog-footer-links a{display:inline-block;padding:8px 0}
+.catalog-footer-links a:hover{color:#ff5800}
+.catalog-footer-links span{flex-basis:100%;text-align:right;color:#777;font-size:12px}
+@media(max-width:760px){
+  .catalog-footer-links{justify-content:flex-start}
+  .catalog-footer-links span{text-align:left}
+}
+.screen-price-link{min-height:44px;margin-top:6px}
