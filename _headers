@@ -54,3 +54,15 @@
 
 /ajuda.css
   Cache-Control: public, max-age=300, must-revalidate
+
+/capa.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/capa.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+/brasil3d.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/brasil3d.css
+  Cache-Control: public, max-age=300, must-revalidate

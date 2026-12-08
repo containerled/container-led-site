@@ -3,7 +3,6 @@
 /* 1. Chamada para o mapa das telas */
 .map-cta{position:relative;display:block;max-width:640px;margin:0 auto 34px;overflow:hidden;border-radius:20px;background:#0b0b0b;box-shadow:0 22px 55px #0008,0 0 34px #ff58002e;transition:transform .25s,box-shadow .25s}
 .map-cta:hover{transform:translateY(-4px);box-shadow:0 28px 65px #000a,0 0 46px #ff580055}
-.map-cta img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
 .map-cta-button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 18px;background:#ff5800;color:#fff;font:800 15px/1.2 "Space Grotesk",sans-serif;letter-spacing:.05em;text-align:center}
 .map-cta-button b{font-size:20px;animation:map-cta-arrow 1.4s ease-in-out infinite}
 @keyframes map-cta-arrow{50%{transform:translateX(7px)}}
@@ -98,3 +97,7 @@ body .faq-grid .section-heading{position:static;margin:0;text-align:center}
 /* O "OU" fica no alto, sem cobrir os nomes; fotos enquadradas pela parte de cima */
 body .ads-option img{object-position:center 28%}
 body .ads-versus-divider,body .ads-versus .ads-versus-divider{position:absolute;grid-column:1/-1;grid-row:1;left:50%;top:26%;margin:0;transform:translate(-50%,-50%)}
+
+/* Links do menu param com o título visível, abaixo do cabeçalho fixo */
+#orcamento,#simulador{scroll-margin-top:170px}
+#solucoes,#brasil,#faq{scroll-margin-top:56px}

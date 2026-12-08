@@ -41,9 +41,9 @@
     showTab("orcamento");
   }
 
-  /* Seções institucionais: abrem quando a pessoa quiser */
+  /* Dúvidas: abrem quando a pessoa quiser */
   const folds = new Map();
-  [["brasil", "Projetos em todo o Brasil"], ["faq", "Dúvidas frequentes"], ["empresa", "Conheça a Container LED"]].forEach(([id, title]) => {
+  [["faq", "Dúvidas frequentes"]].forEach(([id, title]) => {
     const section = byId(id);
     if (!section) return;
     const bar = make(`<button type="button" class="fold-bar" aria-expanded="false"><span>${title}</span><b aria-hidden="true">+</b></button>`);
@@ -73,6 +73,14 @@
     reveal(id);
     byId(id)?.scrollIntoView();
   };
+  /* "Início" aponta para o cabeçalho fixo, que não sai do lugar: sobe a página por código */
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href="#inicio"]');
+    if (!link) return;
+    event.preventDefault();
+    history.replaceState(null, "", location.pathname + location.search);
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+  });
   window.addEventListener("hashchange", fromAddress);
   fromAddress();
 })();

@@ -190,30 +190,5 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     resolucao: "640×1280 px · 2:5",
     formatosAceitos: "JPG ou PNG (foto) · MP4 ou MOV (vídeo)",
     descricao: "Totem full tela dentro da Academia Twenty One Company, Unidade 2, no bairro Novo Mundo em Uberlândia."
-  }),
-  Object.freeze({
-    id: 7,
-    slug: "tela-07",
-    nome: "Em breve",
-    tipo: "Totem",
-    endereco: "",
-    bairro: "",
-    cidade: "Uberlândia",
-    estado: "MG",
-    largura: null,
-    altura: null,
-    status: "EM BREVE",
-    imagem: "/assets/tela-em-breve.webp",
-    imagemAlt: "Totem digital Container LED — ponto em breve",
-    googleMaps: "",
-    mapaEmbed: "",
-    audiencia: "72 mil/mês",
-    audienciaFonte: FONTE_AUDIENCIA,
-    insercoes: "~360/dia · ~10.800/mês",
-    formatoExibicao: "Loop contínuo",
-    duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",
-    resolucao: "1080×1920 px · 9:16",
-    formatosAceitos: "JPG ou PNG (foto) · MP4 ou MOV (vídeo)",
-    descricao: "Detalhes deste ponto serão publicados assim que o endereço for confirmado."
   })
 ]);

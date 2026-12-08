@@ -1,0 +1,44 @@
+/* Mapa do Brasil em 3D */
+body #brasil{padding:64px 0}
+body #brasil .national-heading{margin-bottom:22px}
+body #brasil .national-coverage{display:block}
+body #brasil .coverage-map{display:flex;flex-direction:column;align-items:center;max-width:860px;min-height:0;margin:0 auto 22px;padding:10px 10px 22px;overflow:hidden;border:1px solid #ff580066;border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#ff58002e,transparent 65%),#0d0d0d;box-shadow:0 30px 70px #000a,0 0 50px #ff580022;transform:none}
+body #brasil .coverage-map>small{display:none}
+.br3d{width:min(100%,600px);aspect-ratio:450/430;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.br3d:active{cursor:grabbing}
+.br3d-giro{--rx:38deg;--ry:0deg;position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .3s ease-out}
+.br3d.is-live .br3d-giro:not(.is-held){animation:br3d-balanco 9s ease-in-out infinite}
+.br3d-giro>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+body #brasil .br3d-giro>.brazil-map-graphic{filter:none;transform:translateZ(0)}
+.br3d-camada{transform:translateZ(calc(var(--z) * -4px));pointer-events:none}
+.br3d-camada path{fill:#7a2500;stroke:#7a2500;stroke-width:1}
+.br3d-camada[style*="--z: 8"]{filter:drop-shadow(0 18px 18px #000)}
+body #brasil .br3d .brazil-state path{fill:url(#br-map-fill);fill-opacity:1;stroke:#ffd0b0;stroke-width:1;cursor:pointer;transition:fill .25s}
+body #brasil .br3d .brazil-state:nth-child(3n) path{fill-opacity:.88}
+body #brasil .br3d .brazil-state.is-minas path{fill:#ffc400}
+body #brasil .br3d .brazil-state.is-picked path{fill:#fff}
+.br3d-rotas{transform:translateZ(26px);pointer-events:none}
+.br3d-fio{fill:none;stroke:#fff;stroke-width:.8;stroke-opacity:.4;stroke-dasharray:3 9}
+.is-live .br3d-fio{animation:br3d-corre 1.6s linear infinite;animation-delay:calc(var(--i) * -.17s)}
+.br3d-rota{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffb066)}
+.br3d-aviao{fill:#fff;filter:drop-shadow(0 0 7px #fff)}
+.br3d-sede{fill:#ffc400;stroke:#111;stroke-width:2.5}
+.br3d-destino{fill:#ff5800;stroke:#111;stroke-width:2.5}
+.br3d-onda{fill:none;stroke:#ffc400;stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+.is-live .br3d-onda{animation:br3d-onda 1.8s ease-out infinite}
+.br3d-nome{fill:#fff;stroke:#111;stroke-width:3.5;paint-order:stroke;font:800 13px "Space Grotesk",sans-serif;text-anchor:middle;letter-spacing:.04em}
+.br3d-painel{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:12px;width:100%}
+.br3d-painel label{display:grid;gap:4px;color:#bbb;font:800 10px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.br3d-painel select{min-width:230px;min-height:48px;padding:10px 14px;border:1px solid #ff5800;border-radius:12px;background:#151515;color:#fff;font:700 15px "Space Grotesk",sans-serif}
+.br3d-painel a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:min(100%,320px);padding:12px 22px;border-radius:999px;background:#ff5800;color:#fff;font:800 12px "Space Grotesk",sans-serif;text-align:center}
+@media(min-width:961px){body #brasil .coverage-services{grid-template-columns:repeat(3,1fr);max-width:1100px;margin:0 auto;text-align:left}}
+@media(max-width:640px){
+  body #brasil{padding:48px 0}
+  body #brasil .coverage-map{padding:6px 8px 18px;border-radius:18px}
+  .br3d-painel label,.br3d-painel select,.br3d-painel a{width:100%}
+  .br3d-nome{font-size:17px}
+}
+@keyframes br3d-balanco{0%,100%{transform:rotateX(36deg) rotateY(-16deg)}50%{transform:rotateX(40deg) rotateY(16deg)}}
+@keyframes br3d-corre{to{stroke-dashoffset:-24}}
+@keyframes br3d-onda{0%{transform:scale(.6);opacity:1}100%{transform:scale(3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.br3d-giro,.br3d-fio,.br3d-onda{animation:none!important;transition:none}}

@@ -11,6 +11,7 @@
   /* A ordem importa: vale o primeiro seletor que combinar */
   const ORIGENS = [
     [".saida", "oferta de saida"],
+    [".br3d-painel", "mapa do brasil"],
     [".tmap-quote", "telas marcadas"],
     [".tmap-card", "mapa"],
     [".ajuda-painel", "duvidas"],

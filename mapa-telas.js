@@ -71,8 +71,8 @@
           `<button type="button" data-type="${esc(type)}" aria-pressed="${i === 0}">${esc(type)} <small>${i === 0 ? telas.length : telas.filter(t => t.tipo === type).length}</small></button>`).join("")}</div>`
       : "";
     const heading = current
-      ? `<span class="catalog-kicker">VOCÊ ESTÁ AQUI</span><h2>Tela ${num(current)} · ${esc(current.bairro)}</h2><p>Toque em outro ponto do mapa para conhecer a próxima tela. <strong>Marque várias e peça um orçamento só.</strong></p>`
-      : `<span class="catalog-kicker">MAPA DAS TELAS</span><h2>Onde sua marca pode aparecer em Uberlândia</h2><p>${canHover ? "Passe o mouse para ver a tela e clique para abrir." : "Toque em um número para ver a tela."} <strong>Marque várias e peça um orçamento só.</strong></p>`;
+      ? `<h2>Tela ${num(current)} · ${esc(current.bairro)}</h2><p>Marque várias telas e peça um orçamento só.</p>`
+      : `<h1>Nossas telas em <em>Uberlândia</em></h1><p>Marque as que quiser e peça um orçamento só.</p>`;
 
     root.innerHTML = `<div class="container">
       <div class="tmap-head">${heading}</div>${filters}
@@ -244,10 +244,7 @@
         if (!entries.some(e => e.isIntersecting)) return;
         intro.disconnect();
         stage.classList.add("is-intro");
-        const zoom = map.getZoom(), center = map.getCenter();
-        map.setView(center, zoom - 1.5, { animate: false });
-        map.flyTo(center, zoom, { duration: 1.6 });
-        setTimeout(() => stage.classList.remove("is-intro"), 2800);
+        setTimeout(() => stage.classList.remove("is-intro"), 1900);
       }, { threshold: .35 });
       intro.observe(stage);
     }).catch(() => {
