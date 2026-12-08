@@ -1,6 +1,4 @@
 /* Capa animada "Anuncie em Uberlândia" */
-.capa-titulo{display:block;padding:18px 14px 16px;color:#fff;font:700 clamp(22px,3.4vw,34px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;text-align:center}
-.capa-titulo em{color:#ff5800;font-style:normal}
 .capa-palco{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#141414}
 /* o mapa e os pontos se movem juntos, bem devagar */
 .capa-plano{position:absolute;inset:0;display:block;transform-origin:50% 45%}
