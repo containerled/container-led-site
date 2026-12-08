@@ -45,3 +45,12 @@
 
 /saida.css
   Cache-Control: public, max-age=300, must-revalidate
+
+/medicao.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/ajuda.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/ajuda.css
+  Cache-Control: public, max-age=300, must-revalidate

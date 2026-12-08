@@ -1,3 +1,7 @@
+/* De onde vem o número de audiência. Quando houver contagem ou fonte oficial de um ponto,
+   troque o campo audienciaFonte daquela tela. */
+const FONTE_AUDIENCIA = "Estimativa informada pela Container LED";
+
 window.CONTAINER_LED_TELAS = Object.freeze([
   Object.freeze({
     id: 1,
@@ -20,6 +24,7 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     localizacaoVideo: "/assets/tela-01-anselmo-alves-localizacao.mp4",
     catalogVideo: "/assets/tela-01-anselmo-alves-catalogo.mp4",
     audiencia: "4,65 mi/mês",
+    audienciaFonte: FONTE_AUDIENCIA,
     insercoes: "~360/dia · ~10.800/mês",
     formatoExibicao: "Loop contínuo",
     duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",
@@ -51,6 +56,7 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     localizacaoVideo: "/assets/tela-02-lion-gym-localizacao.mp4",
     catalogVideo: "/assets/tela-02-lion-gym-catalogo-v2.mp4",
     audiencia: "~20 mil pessoas/mês (estimativa)",
+    audienciaFonte: FONTE_AUDIENCIA,
     insercoes: "~360/dia · ~10.800/mês",
     formatoExibicao: "Loop contínuo",
     duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",
@@ -82,6 +88,7 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     localizacaoVideo: "/assets/tela-03-terminal-central-localizacao.mp4",
     catalogVideo: "/assets/tela-03-terminal-central-catalogo-v2.mp4",
     audiencia: "3,5 mi/mês",
+    audienciaFonte: FONTE_AUDIENCIA,
     insercoes: "~360/dia · ~10.800/mês",
     formatoExibicao: "Loop contínuo",
     duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",
@@ -113,6 +120,7 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     localizacaoVideo: "/assets/tela-04-barber-club-localizacao.mp4",
     catalogVideo: "/assets/tela-04-barber-club-catalogo-v2.mp4",
     audiencia: "2,0 mi/mês",
+    audienciaFonte: FONTE_AUDIENCIA,
     insercoes: "~360/dia · ~10.800/mês",
     formatoExibicao: "Loop contínuo",
     duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",
@@ -144,6 +152,7 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     latitude: -18.9464732,
     longitude: -48.2529842,
     audiencia: "~15 mil pessoas/mês (estimativa)",
+    audienciaFonte: FONTE_AUDIENCIA,
     insercoes: "~360/dia · ~10.800/mês",
     formatoExibicao: "Loop contínuo",
     duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",
@@ -174,6 +183,7 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     localizacaoVideo: "/assets/tela-06-twenty-one-company-localizacao.mp4",
     catalogVideo: "/assets/tela-06-twenty-one-company-catalogo.mp4",
     audiencia: "~20 mil pessoas/mês (estimativa)",
+    audienciaFonte: FONTE_AUDIENCIA,
     insercoes: "~360/dia · ~10.800/mês",
     formatoExibicao: "Loop contínuo",
     duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",
@@ -198,6 +208,7 @@ window.CONTAINER_LED_TELAS = Object.freeze([
     googleMaps: "",
     mapaEmbed: "",
     audiencia: "72 mil/mês",
+    audienciaFonte: FONTE_AUDIENCIA,
     insercoes: "~360/dia · ~10.800/mês",
     formatoExibicao: "Loop contínuo",
     duracao: "10s por inserção · ~3.600 s/dia · ~108.000 s/mês",

@@ -105,3 +105,33 @@ body.catalog-menu-open .tmap-pager{display:none}
 }
 @media(max-width:560px){.tmap-pager a>span{display:none}}
 @media(prefers-reduced-motion:reduce){.t3d-body,.t3d-face:after,.t3d-ground:after,.t3d-lift:before{animation:none}}
+
+/* Marcar várias telas e pedir um orçamento só */
+.tmap-head p strong{color:#ff7a2e}
+.tmap-list li{display:flex;align-items:center}
+.tmap-list a{flex:1;min-width:0}
+.tmap-pick{flex:none;min-height:36px;margin-right:10px;padding:7px 11px;border:1px solid #ff5800;border-radius:999px;background:transparent;color:#fff;font:800 10px "Space Grotesk",sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.tmap-card p>.tmap-pick{margin:0;min-height:38px}
+.tmap-pick[aria-pressed="true"],.tmap-card p>.tmap-pick[aria-pressed="true"]{background:#fff;border-color:#fff;color:#0b0b0b}
+.tmap-pin.is-picked .t3d-lift:after{content:"✓";position:absolute;right:0;top:-8px;display:grid;place-items:center;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#17a85a;color:#fff;font:800 13px/1 sans-serif;transform:translateZ(40px)}
+.tmap-pin--outdoor.is-picked .t3d-lift:after{right:-12px;top:-32px}
+.tmap-card em sup{margin-left:1px}
+.tmap-card em i{display:block;color:#8d8d8d;font-size:10px;font-style:normal;font-weight:500;line-height:1.35}
+.tmap-quote{position:fixed;left:50%;bottom:14px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 20px);padding:10px 10px 10px 20px;border:1px solid #ff5800;border-radius:999px;background:#0d0d0df7;color:#fff;box-shadow:0 18px 44px #000c}
+.tmap-quote[hidden]{display:none}
+.tmap-quote p{display:grid;margin:0;min-width:0;font:800 13px/1.35 "Space Grotesk",sans-serif}
+.tmap-quote small{overflow:hidden;color:#aaa;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.tmap-quote a{display:inline-flex;align-items:center;gap:5px;min-height:46px;padding:10px 18px;border-radius:999px;background:#128c4a;color:#fff;font:800 12px "Space Grotesk",sans-serif;white-space:nowrap}
+.tmap-quote button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#262626;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+body.has-tmap-pager .tmap-quote{bottom:86px}
+body.has-tmap-quote .catalog-footer{padding-bottom:120px}
+body.has-tmap-pager.has-tmap-quote .catalog-footer{padding-bottom:200px}
+body.catalog-menu-open .tmap-quote{display:none}
+@media(max-width:560px){
+  .tmap-quote{gap:8px;width:calc(100% - 16px);padding:8px 8px 8px 14px}
+  .tmap-quote p{flex:1;font-size:12px}
+  .tmap-quote a{padding-inline:12px;font-size:11px}
+  .tmap-quote a span{display:none}
+  .tmap-list img{width:48px;height:68px}
+  .tmap-list li{flex-basis:92%}
+}

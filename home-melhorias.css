@@ -56,3 +56,45 @@ body section.is-folded:before,body section.is-folded:after{display:none}
   .privacy-banner button{width:auto;min-height:40px;padding:10px 14px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.map-cta-button b{animation:none}}
+
+/* 7. Centralização: texto e vídeo formam um bloco único no meio da página */
+.hero-cinema .hero-content{text-align:center}
+.hero-cinema h1,.hero-cinema .hero-content>p{margin-inline:auto}
+.hero-cinema .hero-stats{justify-content:center;text-align:center}
+.hero-cinema:before{display:none}
+@media(min-width:961px){
+  body .hero-layout{grid-template-columns:minmax(0,640px) minmax(0,380px);justify-content:center;gap:clamp(40px,5vw,80px);min-height:min(100svh,860px);padding-block:92px 28px}
+  body .hero-video-shell{justify-self:center;max-width:380px;height:min(76vh,680px)}
+}
+
+/* 8. Cartões Outdoor e Totem mais baixos, lado a lado também no celular */
+body .ads-versus{max-width:1000px;margin:0 auto 26px;grid-template-columns:1fr 1fr}
+body .ads-option{aspect-ratio:auto;height:340px;min-height:0}
+body .ads-option-overlay{padding:24px}
+body .ads-option-overlay h3{margin-bottom:8px;font-size:clamp(28px,3vw,36px)}
+body .ads-option-overlay>p,body .ads-option-variants{margin-bottom:12px}
+@media(max-width:860px){
+  body .ads-option:first-of-type{grid-column:1;grid-row:1}
+  body .ads-option:last-of-type{grid-column:2;grid-row:1}
+  body .ads-versus-divider{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);width:40px;height:40px;font-size:10px;box-shadow:0 0 0 4px #121212}
+}
+@media(max-width:640px){
+  body .ads-versus{border-radius:14px}
+  body .ads-option{height:250px}
+  body .ads-option-overlay{padding:12px;align-items:center;text-align:center}
+  body .ads-option-eyebrow{margin-bottom:6px;font-size:8px;letter-spacing:.1em}
+  body .ads-option-overlay h3{font-size:25px}
+  body .ads-option-overlay>p,body .ads-option-variants{display:none}
+  body .ads-option-cta{font-size:11px}
+}
+
+/* 9. Dúvidas e Fale conosco alinhados ao centro */
+body .faq-grid{grid-template-columns:minmax(0,820px);justify-content:center;gap:24px}
+body .faq-grid .section-heading{position:static;margin:0;text-align:center}
+@media(min-width:961px){
+  body .quote-grid{align-items:center;max-width:1100px}
+}
+
+/* O "OU" fica no alto, sem cobrir os nomes; fotos enquadradas pela parte de cima */
+body .ads-option img{object-position:center 28%}
+body .ads-versus-divider,body .ads-versus .ads-versus-divider{position:absolute;grid-column:1/-1;grid-row:1;left:50%;top:26%;margin:0;transform:translate(-50%,-50%)}

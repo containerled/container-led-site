@@ -102,7 +102,7 @@
     ["Modelo do totem", modeloLabel(tela)],
     ["Dimensões", dimensions(tela)],
     ["Status", tela.status],
-    ["Audiência", tela.audiencia],
+    ["Audiência", present(tela.audiencia) && present(tela.audienciaFonte) ? tela.audiencia.replace(/\s*\(estimativa\)/i, "") + " · " + tela.audienciaFonte : tela.audiencia],
     ["Inserções", tela.insercoes],
     ["Formato de exibição", tela.formatoExibicao],
     ["Duração dos anúncios", tela.duracao],

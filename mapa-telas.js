@@ -21,6 +21,48 @@
     document.head.append(css, js);
   });
 
+  /* Telas marcadas para um orçamento único (continua marcado ao trocar de página) */
+  const KEY = "containerLedTelasMarcadas";
+  const picked = new Set((() => { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { return []; } })()
+    .filter(slug => telas.some(t => t.slug === slug)));
+  const pickLabel = slug => picked.has(slug) ? "✓ MARCADA" : "+ MARCAR";
+  const quoteUrl = list => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(
+    "Olá! Marquei no mapa do site e quero um orçamento para anunciar " + (list.length > 1 ? "nestas " + list.length + " telas" : "nesta tela") + ":\n\n" +
+    list.map(t => "• Tela " + num(t) + " — " + t.nome + " (" + t.tipo + ", " + t.bairro + ")").join("\n"));
+  const quote = document.createElement("aside");
+  quote.className = "tmap-quote";
+  quote.setAttribute("aria-live", "polite");
+  const paint = () => {
+    const list = telas.filter(t => picked.has(t.slug));
+    document.querySelectorAll("[data-pick]").forEach(button => {
+      button.setAttribute("aria-pressed", String(picked.has(button.dataset.pick)));
+      button.textContent = pickLabel(button.dataset.pick);
+    });
+    document.querySelectorAll(".tmap-pin[data-slug]").forEach(pin => pin.classList.toggle("is-picked", picked.has(pin.dataset.slug)));
+    quote.hidden = !list.length;
+    document.body.classList.toggle("has-tmap-quote", !!list.length);
+    if (!list.length) { quote.innerHTML = ""; return; }
+    quote.innerHTML = `<p><b>${list.length} ${list.length > 1 ? "telas marcadas" : "tela marcada"}</b><small>${list.map(t => "Tela " + num(t)).join(" · ")}</small></p>
+      <a href="${quoteUrl(list)}" target="_blank" rel="noopener">PEDIR ORÇAMENTO <span>NO WHATSAPP</span> →</a>
+      <button type="button" aria-label="Desmarcar todas">×</button>`;
+    quote.querySelector("button").onclick = () => { picked.clear(); store(); };
+  };
+  const store = () => { try { sessionStorage.setItem(KEY, JSON.stringify([...picked])); } catch { /* vale só nesta página */ } paint(); };
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-pick]");
+    if (!button) return;
+    event.preventDefault();
+    const slug = button.dataset.pick;
+    picked.has(slug) ? picked.delete(slug) : picked.add(slug);
+    store();
+  });
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    picked.clear();
+    try { (JSON.parse(sessionStorage.getItem(KEY)) || []).forEach(slug => picked.add(slug)); } catch { /* sem armazenamento */ }
+    paint();
+  });
+
   /* current = tela aberta na página individual; null no catálogo */
   const build = (root, current) => {
     const types = [...new Set(telas.map(t => t.tipo))];
@@ -29,8 +71,8 @@
           `<button type="button" data-type="${esc(type)}" aria-pressed="${i === 0}">${esc(type)} <small>${i === 0 ? telas.length : telas.filter(t => t.tipo === type).length}</small></button>`).join("")}</div>`
       : "";
     const heading = current
-      ? `<span class="catalog-kicker">VOCÊ ESTÁ AQUI</span><h2>Tela ${num(current)} · ${esc(current.bairro)}</h2><p>Toque em outro ponto do mapa para conhecer a próxima tela.</p>`
-      : `<span class="catalog-kicker">MAPA DAS TELAS</span><h2>Onde sua marca pode aparecer em Uberlândia</h2><p>${canHover ? "Passe o mouse para ver a tela e clique para abrir." : "Toque em um número para ver a tela."}</p>`;
+      ? `<span class="catalog-kicker">VOCÊ ESTÁ AQUI</span><h2>Tela ${num(current)} · ${esc(current.bairro)}</h2><p>Toque em outro ponto do mapa para conhecer a próxima tela. <strong>Marque várias e peça um orçamento só.</strong></p>`
+      : `<span class="catalog-kicker">MAPA DAS TELAS</span><h2>Onde sua marca pode aparecer em Uberlândia</h2><p>${canHover ? "Passe o mouse para ver a tela e clique para abrir." : "Toque em um número para ver a tela."} <strong>Marque várias e peça um orçamento só.</strong></p>`;
 
     root.innerHTML = `<div class="container">
       <div class="tmap-head">${heading}</div>${filters}
@@ -39,8 +81,7 @@
           <a href="${url(t)}" ${current && t.slug === current.slug ? 'aria-current="page"' : ""}>
             <img src="${esc(t.imagem)}" alt="" loading="lazy">
             <span><b>TELA ${num(t)} · ${esc(t.tipo)}</b><strong>${esc(t.nome)}</strong><small>${esc(t.bairro)}</small></span>
-            <i aria-hidden="true">→</i>
-          </a></li>`).join("")}</ul>
+          </a><button type="button" class="tmap-pick" data-pick="${esc(t.slug)}" aria-pressed="false" aria-label="Marcar a tela ${num(t)} para orçamento">+ MARCAR</button></li>`).join("")}</ul>
         <div class="tmap-stage">
           <div class="tmap-canvas" role="region" aria-label="Mapa de Uberlândia com as telas da Container LED"></div>
           <button type="button" class="tmap-reset">VER TODAS NO MAPA</button>
@@ -59,9 +100,10 @@
       const isCurrent = current && t.slug === current.slug;
       card.innerHTML = `<a class="tmap-card-media" href="${url(t)}"><img src="${esc(t.imagem)}" alt="${esc(t.imagemAlt)}"></a>
         <div><b>TELA ${num(t)} · ${esc(t.tipo)}</b><strong>${esc(t.nome)}</strong><small>${esc(t.endereco)}</small>
-        ${t.audiencia ? `<em>Audiência: ${esc(t.audiencia)}</em>` : ""}
+        ${t.audiencia ? `<em>Audiência: ${esc(t.audiencia)}${t.audienciaFonte ? `<sup title="${esc(t.audienciaFonte)}">*</sup><i>*${esc(t.audienciaFonte)}</i>` : ""}</em>` : ""}
         <p>${isCurrent ? `<span class="tmap-here">VOCÊ ESTÁ NESTA TELA</span>` : `<a class="tmap-open" href="${url(t)}">VER TELA →</a>`}
-        <a class="tmap-zap" href="${zapUrl(t)}" target="_blank" rel="noopener">ANUNCIAR AQUI</a></p></div>
+        <a class="tmap-zap" href="${zapUrl(t)}" target="_blank" rel="noopener">ANUNCIAR AQUI</a>
+        <button type="button" class="tmap-pick" data-pick="${esc(t.slug)}" aria-pressed="${picked.has(t.slug)}">${pickLabel(t.slug)}</button></p></div>
         <button type="button" class="tmap-close" aria-label="Fechar">×</button>`;
       card.hidden = false;
       /* o cartão abre no lado oposto ao da tela, para não cobrir o clique */
@@ -171,6 +213,10 @@
           outdoor: t.tipo === "Outdoor",
           zIndexOffset: t.tipo === "Outdoor" ? 500 : 0
         }).addTo(map);
+        /* o desenho do ponto só existe depois que o mapa ganha posição */
+        const tag = () => { const el = marker.getElement(); if (el) { el.dataset.slug = t.slug; el.classList.toggle("is-picked", picked.has(t.slug)); } };
+        marker.on("add", tag);
+        tag();
         markers.set(t.slug, marker);
         if (canHover) {
           marker.on("mouseover", () => { highlight(t.slug); showCard(t); });
@@ -189,6 +235,7 @@
       if (focus) { map.setView(focus, 13); highlight(current.slug); }
       else fit();
       spread();
+      paint();
 
       const stage = root.querySelector(".tmap-stage");
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -225,7 +272,9 @@
 
   const catalog = document.getElementById("mapa-telas");
   if (catalog) {
+    document.body.append(quote);
     build(catalog, null);
+    paint();
     if (location.hash === "#mapa-telas") catalog.scrollIntoView();
     return;
   }
@@ -249,4 +298,6 @@
     build(section, current);
   }
   pager(current);
+  document.body.append(quote);
+  paint();
 })();
