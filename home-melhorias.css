@@ -1,0 +1,25 @@
+/* Melhorias da página principal (apagar o <link> deste arquivo desfaz os ajustes de layout) */
+
+/* 1. Chamada para o mapa das telas */
+.map-cta{position:relative;display:block;max-width:640px;margin:0 auto 34px;overflow:hidden;border-radius:20px;background:#0b0b0b;box-shadow:0 22px 55px #0008,0 0 34px #ff58002e;transition:transform .25s,box-shadow .25s}
+.map-cta:hover{transform:translateY(-4px);box-shadow:0 28px 65px #000a,0 0 46px #ff580055}
+.map-cta img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+.map-cta-button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 18px;background:#ff5800;color:#fff;font:800 15px/1.2 "Space Grotesk",sans-serif;letter-spacing:.05em;text-align:center}
+.map-cta-button b{font-size:20px;animation:map-cta-arrow 1.4s ease-in-out infinite}
+@keyframes map-cta-arrow{50%{transform:translateX(7px)}}
+.swipe-hint{display:none}
+
+/* 2. Soluções: no celular os cartões deslizam com o dedo */
+@media(max-width:640px){
+  #solucoes .solutions-video-grid{display:flex;gap:14px;margin:0 -14px;padding:0 14px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:14px;scrollbar-width:thin;scrollbar-color:#ff5a00 #222}
+  #solucoes .solution-video-card{flex:0 0 76%;scroll-snap-align:start;opacity:1;transform:none}
+  #solucoes .swipe-hint{display:block;margin:0 0 14px;color:#ff7a2e;font:800 12px "Space Grotesk",sans-serif;letter-spacing:.1em;text-align:center;text-transform:uppercase}
+  .map-cta{margin-bottom:26px;border-radius:14px}
+  .map-cta-button{min-height:50px;font-size:13px}
+
+  /* 4. Aviso de privacidade compacto */
+  .privacy-banner{flex-direction:row;align-items:center;gap:10px;width:calc(100% - 16px);bottom:8px;padding:10px 12px;border-radius:12px}
+  .privacy-banner p{font-size:10.5px;line-height:1.4}
+  .privacy-banner button{width:auto;min-height:40px;padding:10px 14px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.map-cta-button b{animation:none}}

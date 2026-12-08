@@ -33,3 +33,6 @@
 
 /mapa-telas.css
   Cache-Control: public, max-age=300, must-revalidate
+
+/home-melhorias.css
+  Cache-Control: public, max-age=300, must-revalidate
