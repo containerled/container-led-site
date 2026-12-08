@@ -10,7 +10,7 @@
 .capa-plano{z-index:3;isolation:isolate}
 .capa-palco:before{z-index:4;mix-blend-mode:screen}
 .capa-pino{--cor:#ff5800;--dx:0px;position:absolute;width:0;height:0}
-.capa-pino.is-outdoor{--cor:#ffc400}
+.capa-pino.is-outdoor{--cor:#ff8a00}
 .capa-onda{position:absolute;left:-14px;top:-7px;width:28px;height:14px;border:2px solid var(--cor);border-radius:50%;opacity:0}
 .capa-onda:before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--cor)}
 .capa-pino .capa-onda{opacity:1}
@@ -18,7 +18,7 @@
 .capa-sobe{position:absolute;left:0;bottom:0;display:block;transform:translateX(var(--dx));perspective:200px}
 .capa-sobe:before{content:"";position:absolute;left:-1.5px;bottom:0;width:3px;height:10px;background:linear-gradient(90deg,#eee,#666)}
 .capa-tela{position:absolute;left:-13px;bottom:10px;display:grid;place-items:center;width:26px;height:40px;border:2px solid #fff;border-radius:4px;background:linear-gradient(160deg,var(--cor),#9c3200);color:#fff;font:800 12px "Space Grotesk",sans-serif;box-shadow:4px 3px 0 #0009,0 0 14px var(--cor);transform:rotateY(-24deg);transition:scale .35s cubic-bezier(.2,1.6,.4,1)}
-.is-outdoor .capa-tela{left:-19px;width:38px;height:46px;background:linear-gradient(160deg,#ffd84d,#e08700);color:#1a1000;font-size:16px}
+.is-outdoor .capa-tela{left:-24px;width:48px;height:50px;align-content:center;background:linear-gradient(160deg,#ffa51f,#e65100);color:#fff;font-size:16px}
 .is-live .capa-tela{animation:capa-flutua 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.55s)}
 .capa-pino.is-on{z-index:2000!important}
 .capa-pino.is-on .capa-tela{scale:1.45;transform-origin:50% 100%;box-shadow:4px 3px 0 #0009,0 0 30px 6px var(--cor)}
@@ -36,7 +36,7 @@
 @keyframes capa-entra{from{opacity:0;transform:translateY(14px) scale(.9)}}
 @media(max-width:640px){
   .capa-tela{left:-11px;width:22px;height:32px;font-size:10px}
-  .is-outdoor .capa-tela{left:-16px;width:32px;height:38px;font-size:13px}
+  .is-outdoor .capa-tela{left:-21px;width:42px;height:42px;font-size:14px}
   .capa-destaque{left:8px;bottom:16px;max-width:66%}
   .capa-destaque img{width:32px;height:44px}
 }
@@ -51,3 +51,4 @@
 @keyframes capa-convite{50%{transform:scale(1.07)}}
 @keyframes capa-brilho{0%,45%{transform:translateX(-120%)}80%,100%{transform:translateX(360%)}}
 @media(prefers-reduced-motion:reduce){.capa-chamada>span,.capa-chamada:after{animation:none!important}}
+.capa-tela small{display:block;font-size:7px;line-height:1.2;letter-spacing:.02em}

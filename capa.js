@@ -28,6 +28,7 @@
     pin.style.zIndex = Math.round(point.y);
     const raise = el("span", "capa-sobe"), screen = el("span", "capa-tela");
     screen.textContent = num(point.t);
+    if (point.outdoor) screen.prepend(Object.assign(document.createElement("small"), { textContent: "OUTDOOR" }));
     raise.append(screen);
     pin.append(el("span", "capa-onda"), raise);
     plane.append(pin);
@@ -40,7 +41,7 @@
     if (!scale) return;
     points.forEach(p => { p.dx = 0; });
     for (let round = 0; round < 8; round++) points.forEach((a, i) => points.slice(i + 1).forEach(b => {
-      const big = a.outdoor || b.outdoor, need = big ? 40 : 32, gap = (b.x - a.x) * scale + b.dx - a.dx;
+      const big = a.outdoor || b.outdoor, need = big ? 46 : 32, gap = (b.x - a.x) * scale + b.dx - a.dx;
       if (Math.abs(b.y - a.y) * scale > 46 || Math.abs(gap) >= need) return;
       const push = (need - Math.abs(gap)) / 2, dir = gap >= 0 ? 1 : -1;
       a.dx -= push * dir; b.dx += push * dir;
