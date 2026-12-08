@@ -4,14 +4,8 @@
 body #paineis{padding-top:118px}
 .slogan{margin:0 auto 30px;color:#fff;font:700 clamp(40px,10.6vw,96px)/1.14 "Space Grotesk",sans-serif;letter-spacing:-.035em;text-align:center}
 .slogan>span{display:block;white-space:nowrap}
-.slogan em{position:relative;display:inline-block;font-style:normal}
-.slogan .visto{background:linear-gradient(100deg,#ff5800 0 40%,#ffe2cc 50%,#ff5800 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ff580080);animation:slogan-brilho 3s linear infinite,slogan-salta 3s ease-in-out infinite}
-.slogan .lembrado{margin-left:.08em;color:#ffc400;animation:slogan-pulsa 3s ease-in-out infinite 1.5s}
-.slogan .lembrado:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:6px;border-radius:6px;background:#ffc400;transform-origin:left;animation:slogan-risca 3s ease-in-out infinite 1.5s}
-@keyframes slogan-brilho{from{background-position:100% 0}to{background-position:0 0}}
-@keyframes slogan-salta{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.05)}}
-@keyframes slogan-pulsa{0%,40%,100%{transform:scale(1);text-shadow:0 0 12px #ffc40040}20%{transform:scale(1.03);text-shadow:0 0 30px #ffc400b3}}
-@keyframes slogan-risca{0%{transform:scaleX(0)}25%,80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.slogan em{display:inline-block;color:#ff5800;font:inherit;letter-spacing:inherit;font-style:normal;text-shadow:0 0 14px #ff580059;animation:slogan-pulsa 3s ease-in-out infinite}
+@keyframes slogan-pulsa{0%,45%,100%{transform:scale(1);text-shadow:0 0 14px #ff580059}22%{transform:scale(1.035);text-shadow:0 0 32px #ff5800cc}}
 
 /* ---------- Instagram: o card de antes, centralizado e animado ---------- */
 .instagram-cta-banner{position:relative;overflow:hidden;max-width:760px;margin-inline:auto}
@@ -35,5 +29,5 @@ body #paineis{padding-top:118px}
 .text-link{padding-block:9px}
 
 @media(prefers-reduced-motion:reduce){
-  .slogan *,.slogan .lembrado:after,.instagram-cta-banner:after,.instagram-cta-avatar,.instagram-cta-button{animation:none!important}
+  .slogan em,.instagram-cta-banner:after,.instagram-cta-avatar,.instagram-cta-button{animation:none!important}
 }
